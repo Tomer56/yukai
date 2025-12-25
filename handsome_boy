@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>許煜凱 (阿凱老師) | 機械工程 & 專業教育者</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#ec4899', // Pink 500
+                        dark: '#0f172a', // Slate 900
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Animation and Polishing */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #4F46E5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hover Card Effect */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Button Hover Animation */
+        .btn-animate {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-animate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Reveal on Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Profile Image Animation */
+        .profile-img-container {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation (Sticky & Glassmorphism) -->
+    <nav class="fixed w-full z-50 top-0 start-0 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-2 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-bold whitespace-nowrap text-dark">Yu-Kai<span class="text-primary">.</span></span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <a href="#contact" class="text-white bg-primary hover:bg-indigo-700 font-medium rounded-full text-sm px-6 py-2.5 text-center transition-all btn-animate shadow-lg shadow-indigo-500/30">
+                    聯絡阿凱
+                </a>
+                <button data-collapse-toggle="navbar-sticky" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-slate-500 rounded-lg md:hidden hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-200" aria-controls="navbar-sticky" aria-expanded="false" id="mobile-menu-btn">
+                    <span class="sr-only">Open main menu</span>
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-slate-100 rounded-lg bg-slate-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li>
+                        <a href="#home" class="block py-2 px-3 text-white bg-primary rounded md:bg-transparent md:text-primary md:p-0" aria-current="page">首頁</a>
+                    </li>
+                    <li>
+                        <a href="#about" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">關於我</a>
+                    </li>
+                    <li>
+                        <a href="#portfolio" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">經歷成就</a>
+                    </li>
+                    <li>
+                        <a href="#social-proof" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">口碑推薦</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+
+        <div class="container mx-auto px-4 text-center z-10 reveal active">
+            
+            <!-- 頭像區塊 -->
+            <div class="mb-8 flex justify-center profile-img-container">
+                <div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary shadow-xl">
+                    <!-- 
+                        重要：請將下方的 src 網址換成您自己的照片連結
+                        建議將照片上傳至 Imgur 後取得 .jpg 結尾的連結貼過來 
+                    -->
+                    <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?q=80&w=1000&auto=format&fit=crop" alt="許煜凱" class="w-full h-full rounded-full object-cover border-4 border-white bg-white">
+                    <div class="absolute bottom-2 right-2 bg-white text-orange-500 rounded-full p-2 shadow-lg border border-orange-100 text-xl">
+                        <i class="fa-solid fa-baseball-bat-ball"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inline-block p-1 px-3 mb-4 text-sm text-indigo-700 bg-indigo-100 rounded-full font-semibold tracking-wide">
+                👋 你好，我是 許煜凱
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-dark leading-tight">
+                宜大機械榜首 <br class="hidden md:block">
+                <span class="text-gradient">學術與運動的雙刀流</span>
+            </h1>
+            <p class="max-w-2xl mx-auto mb-10 text-lg md:text-xl text-slate-600 leading-relaxed">
+                人稱「宜大大谷翔平」。我是 UBL 宜蘭大學內野手（#11），也是國際研討會得獎的機械高材生。
+                <br class="hidden md:block">在球場上，我追求極致；在教學上，我是經驗豐富的阿凱老師。
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#portfolio" class="text-white bg-dark hover:bg-slate-800 font-bold rounded-lg text-lg px-8 py-4 text-center transition-all btn-animate">
+                    查看經歷
+                </a>
+                <a href="#contact" class="text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 font-bold rounded-lg text-lg px-8 py-4 text-center transition-all shadow-sm hover:shadow-md">
+                    聯絡我 <i class="fa-solid fa-paper-plane ml-2"></i>
+                </a>
+            </div>
+            
+            <!-- Tags Icons -->
+            <div class="mt-16 pt-8 border-t border-slate-200/60 max-w-4xl mx-auto">
+                <p class="text-sm text-slate-400 mb-4 font-semibold uppercase tracking-wider">多元角色</p>
+                <div class="flex justify-center flex-wrap gap-4 text-slate-500">
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-primary"></i> 宜大機械榜首
+                    </span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user text-secondary"></i> 阿凱老師
+                    </span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-baseball-bat-ball text-orange-500"></i> UBL 內野手 #11
+                    </span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-award text-yellow-500"></i> 研討會得獎者
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 reveal">
+                    <div class="relative group">
+                        <!-- 
+                             大張照片：同樣使用示意圖，請替換成您的直式生活照
+                        -->
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?q=80&w=1000&auto=format&fit=crop" alt="許煜凱" class="rounded-2xl shadow-2xl z-10 relative w-full max-w-md mx-auto object-cover h-[500px] hover:scale-[1.02] transition-transform duration-500">
+                        
+                        <!-- 裝飾元素 -->
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-indigo-100 rounded-full z-0 group-hover:bg-indigo-200 transition-colors"></div>
+                        <div class="absolute -top-6 -left-6 w-24 h-24 bg-pink-100 rounded-full z-0 group-hover:bg-pink-200 transition-colors"></div>
+                        
+                        <!-- 浮動標籤 -->
+                        <div class="absolute bottom-10 -left-4 bg-white p-3 rounded-lg shadow-xl z-20 flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                            <div class="bg-orange-100 p-2 rounded-full text-orange-600">
+                                <i class="fa-solid fa-baseball"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">特殊技能</p>
+                                <p class="font-bold text-sm">棒球完全打擊</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-dark">關於我</h2>
+                    <h3 class="text-xl font-medium text-primary mb-4">宜大王寶強？不，我是許煜凱。</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        我是宜蘭大學機械工程系的榜首，也是國際研討會的獲獎者。在學術上，我追求精準與深度，展現出強大的邏輯思維與工程實力。
+                    </p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        但如果你以為我只會讀書，那就錯了。作為「宜大帥潮」代表，我在運動場上同樣表現亮眼。身為 **大專棒球聯賽（UBL）的內野手（背號 11）**，我曾在比賽中輕鬆達成難度極高的「完全打擊」，被朋友們戲稱為「宜大大谷翔平」。
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        此外，我擁有三年的超強家教經歷，化身「阿凱老師」，擅長將艱澀的知識轉化為易懂的語言。無論是解出力學難題，還是在球場上揮出全壘打，我都全力以赴，追求完美。
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                            <span class="w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-lg text-xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-dark">學術成就</h4>
+                                <p class="text-sm text-slate-500">機械榜首、國際研討會得獎、工程專業</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                            <span class="w-12 h-12 flex items-center justify-center bg-pink-100 text-pink-600 rounded-lg text-xl">
+                                <i class="fa-solid fa-person-chalkboard"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-dark">阿凱老師</h4>
+                                <p class="text-sm text-slate-500">三年超強家教經歷、邏輯清晰、教學熱忱</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                            <span class="w-12 h-12 flex items-center justify-center bg-orange-100 text-orange-600 rounded-lg text-xl">
+                                <i class="fa-solid fa-baseball-bat-ball"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-dark">運動表現</h4>
+                                <p class="text-sm text-slate-500">UBL 內野手、完全打擊、宜大帥潮</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-dark">生涯亮點</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">從學術殿堂到運動賽場，這是我在不同領域留下的足跡。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Highlight 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg project-card reveal group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <div class="h-64 bg-slate-200 flex items-center justify-center group-hover:bg-slate-300 transition-colors">
+                            <span class="text-slate-400 text-5xl"><i class="fa-solid fa-microscope"></i></span>
+                        </div>
+                        <div class="absolute inset-0 bg-dark/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white font-semibold border border-white px-6 py-2 rounded-full hover:bg-white hover:text-dark transition-colors">學術研究</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-primary mb-2 uppercase tracking-wide">Academic</div>
+                        <h3 class="text-xl font-bold mb-2 text-dark">國際研討會得獎</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">以優異的機械工程研究成果，在國際學術研討會上脫穎而出，展現扎實的理論基礎與創新能力。</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Research</span>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Award</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg project-card reveal group cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="relative overflow-hidden">
+                         <div class="h-64 bg-slate-200 flex items-center justify-center group-hover:bg-slate-300 transition-colors">
+                            <span class="text-slate-400 text-5xl"><i class="fa-solid fa-book-open-reader"></i></span>
+                        </div>
+                        <div class="absolute inset-0 bg-dark/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white font-semibold border border-white px-6 py-2 rounded-full hover:bg-white hover:text-dark transition-colors">教學經歷</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-secondary mb-2 uppercase tracking-wide">Education</div>
+                        <h3 class="text-xl font-bold mb-2 text-dark">三年超強家教</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">擔任家教三年期間，協助多位學生突破學習瓶頸。我是阿凱老師，用最清晰的邏輯帶你飛。</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Teaching</span>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Mentoring</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg project-card reveal group cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="relative overflow-hidden">
+                        <div class="h-64 bg-slate-200 flex items-center justify-center group-hover:bg-slate-300 transition-colors">
+                            <span class="text-slate-400 text-5xl"><i class="fa-solid fa-baseball-bat-ball"></i></span>
+                        </div>
+                        <div class="absolute inset-0 bg-dark/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white font-semibold border border-white px-6 py-2 rounded-full hover:bg-white hover:text-dark transition-colors">運動表現</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-orange-500 mb-2 uppercase tracking-wide">Sports</div>
+                        <h3 class="text-xl font-bold mb-2 text-dark">完全打擊紀錄</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">在棒球比賽中達成難度極高的「完全打擊」紀錄。這不只是運氣，更是平日刻苦訓練的成果。</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Baseball</span>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">MVP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section id="social-proof" class="py-20 bg-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#4F46E5 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+             <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">他人眼中的阿凱</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-slate-800 p-8 rounded-2xl reveal">
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 italic mb-6">"阿凱老師真的超強，原本我物理完全聽不懂，被他教過之後直接開竅，段考成績進步超多！而且他上課很幽默，完全不會想睡覺。"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center font-bold">S</div>
+                        <div>
+                            <div class="font-bold">Student Lin</div>
+                            <div class="text-xs text-slate-400">高中學生</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
+                     <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 italic mb-6">"煜凱在球場上的表現真的沒話說，那次完全打擊太神了！不愧是我們宜大的大谷翔平，又帥又強。"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">T</div>
+                        <div>
+                            <div class="font-bold">Teammate Jay</div>
+                            <div class="text-xs text-slate-400">系棒隊友</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-dark">想找家教或交流技術？</h2>
+                    <p class="text-slate-600">無論是學術討論、家教需求，或是想約打球，都歡迎隨時聯絡我。</p>
+                </div>
+
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block mb-2 text-sm font-medium text-slate-700">姓名</label>
+                            <input type="text" id="name" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3 outline-none transition-colors" placeholder="您的名字" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 text-sm font-medium text-slate-700">Email</label>
+                            <input type="email" id="email" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3 outline-none transition-colors" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block mb-2 text-sm font-medium text-slate-700">訊息內容</label>
+                        <textarea id="message" rows="4" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3 outline-none transition-colors" placeholder="請問阿凱老師還有家教空檔嗎？..." required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="button" class="text-white bg-primary hover:bg-indigo-700 font-bold rounded-lg text-lg px-10 py-3 w-full md:w-auto transition-all btn-animate shadow-lg shadow-indigo-500/40">
+                            發送訊息
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-12 flex justify-center space-x-8 text-2xl text-slate-400">
+                    <a href="https://www.instagram.com/p/C_ueK3ey6-t/" target="_blank" class="hover:text-[#E4405F] transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-[#0077B5] transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-black transition-colors"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">© 2024 Xu Yu-Kai. All Rights Reserved. Designed & Coded with ❤️.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('navbar-sticky');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
